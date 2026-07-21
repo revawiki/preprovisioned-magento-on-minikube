@@ -1,4 +1,6 @@
-<svg viewBox="0 0 1160 1080" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<svg viewBox="0 0 1300 1220" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="0" y="0" width="1300" height="1220" fill="#ffffff"/>
+
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L0,6 L9,3 z" fill="#555555"/>
@@ -108,7 +110,6 @@
       <circle cx="12" cy="12" r="11" fill="#d6b656"/>
       <rect x="6" y="5" width="12" height="14.5" rx="1.6" fill="none" stroke="#ffffff" stroke-width="1.2"/>
       <path d="M9,10 L15,10 M9,13 L15,13 M9,16 L13,16" stroke="#ffffff" stroke-width="1.1"/>
-      <circle cx="9" cy="4.5" r="0" />
     </g>
 
     <g id="ic-cron">
@@ -124,166 +125,167 @@
   </defs>
 
   <style>
-    .box { stroke-width: 1.5; rx: 6; }
+    .box { stroke-width: 1.5; rx: 7; }
     .ext { fill: #dae8fc; stroke: #6c8ebf; }
     .tun { fill: #ffe6cc; stroke: #d79b00; }
     .app { fill: #d5e8d4; stroke: #82b366; }
     .cfg { fill: #e1d5e7; stroke: #9673a6; }
     .stg { fill: #f8cecc; stroke: #b85450; }
     .job { fill: #fff2cc; stroke: #d6b656; }
-    .grp { fill: none; stroke: #888888; stroke-dasharray: 5,4; }
-    .lbl { font-weight: 600; }
-    .sub { font-size: 11px; fill: #444444; }
+    .grp { fill: none; stroke: #999999; stroke-dasharray: 5,4; }
+    .lbl { font-weight: 600; fill: #1a1a1a; }
+    .sub { font-size: 10.5px; fill: #444444; }
     .edge { stroke: #555555; stroke-width: 1.3; fill: none; marker-end: url(#arrow); }
   </style>
 
-  <text x="580" y="24" text-anchor="middle" font-size="16" font-weight="700">Magento on Minikube — request path and topology</text>
+  <text x="650" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">Magento on Minikube: request path and topology</text>
 
   <!-- External -->
-  <rect class="box ext" x="460" y="40" width="220" height="44"/>
-  <use href="#ic-browser" x="472" y="52" width="20" height="20"/>
-  <text class="lbl" x="580" y="66" text-anchor="middle">Browser (client)</text>
+  <rect class="box ext" x="520" y="52" width="260" height="50"/>
+  <use href="#ic-browser" x="536" y="67" width="20" height="20"/>
+  <text class="lbl" x="566" y="82" font-size="13">Browser (client)</text>
 
-  <rect class="box tun" x="440" y="110" width="260" height="46"/>
-  <use href="#ic-ngrok" x="452" y="121" width="22" height="22"/>
-  <text class="lbl" x="590" y="130" text-anchor="middle">ngrok</text>
-  <text class="sub" x="590" y="146" text-anchor="middle">public TLS termination</text>
+  <rect class="box tun" x="500" y="124" width="300" height="56"/>
+  <use href="#ic-ngrok" x="516" y="139" width="22" height="22"/>
+  <text class="lbl" x="548" y="148" font-size="13">ngrok</text>
+  <text class="sub" x="548" y="165">public TLS termination</text>
 
-  <rect class="box tun" x="460" y="182" width="220" height="40"/>
-  <use href="#ic-tunnel" x="472" y="192" width="20" height="20"/>
-  <text class="lbl" x="580" y="206" text-anchor="middle" font-size="11.5">minikube tunnel (host :80/:443)</text>
+  <rect class="box tun" x="500" y="202" width="300" height="46"/>
+  <use href="#ic-tunnel" x="516" y="212" width="22" height="22"/>
+  <text class="lbl" x="548" y="230" font-size="12">minikube tunnel (host :80 / :443)</text>
 
   <!-- Cluster boundary -->
-  <rect class="grp" x="60" y="248" width="1040" height="800"/>
-  <use href="#ic-k8s" x="70" y="256" width="18" height="18"/>
-  <text class="sub" x="93" y="268">Minikube cluster</text>
+  <rect class="grp" x="60" y="272" width="1170" height="908"/>
+  <use href="#ic-k8s" x="76" y="284" width="20" height="20"/>
+  <text class="sub" x="102" y="298" font-size="12" font-weight="600" fill="#333333">Minikube cluster</text>
 
-  <rect class="grp" x="440" y="278" width="260" height="60"/>
-  <use href="#ic-ns" x="450" y="284" width="14" height="14"/>
-  <text class="sub" x="468" y="294">ns: ingress-nginx</text>
-  <rect class="box tun" x="450" y="296" width="240" height="34"/>
-  <use href="#ic-ingress" x="460" y="303" width="20" height="20"/>
-  <text x="580" y="317" text-anchor="middle" font-size="11">ingress-nginx-controller</text>
+  <rect class="grp" x="490" y="316" width="320" height="78"/>
+  <use href="#ic-ns" x="504" y="326" width="16" height="16"/>
+  <text class="sub" x="526" y="338">namespace: ingress-nginx</text>
+  <rect class="box tun" x="504" y="348" width="292" height="40"/>
+  <use href="#ic-ingress" x="518" y="358" width="20" height="20"/>
+  <text class="lbl" x="546" y="373" font-size="12">ingress-nginx-controller</text>
 
-  <rect class="grp" x="90" y="360" width="980" height="670"/>
-  <use href="#ic-ns" x="100" y="366" width="14" height="14"/>
-  <text class="sub" x="118" y="378">ns: magento</text>
+  <rect class="grp" x="90" y="412" width="1110" height="748"/>
+  <use href="#ic-ns" x="106" y="424" width="16" height="16"/>
+  <text class="sub" x="128" y="436" font-size="12" font-weight="600" fill="#333333">namespace: magento</text>
 
-  <rect class="box ext" x="450" y="392" width="240" height="40"/>
-  <use href="#ic-ingress" x="460" y="401" width="20" height="20"/>
-  <text x="580" y="416" text-anchor="middle" font-size="12">Ingress: magento</text>
+  <rect class="box ext" x="504" y="452" width="292" height="46"/>
+  <use href="#ic-ingress" x="518" y="462" width="20" height="20"/>
+  <text class="lbl" x="546" y="480" font-size="12.5">Ingress: magento</text>
 
-  <rect class="box ext" x="450" y="452" width="240" height="40"/>
-  <use href="#ic-service" x="460" y="461" width="20" height="20"/>
-  <text x="580" y="476" text-anchor="middle" font-size="12">Service: magento-web :80</text>
+  <rect class="box ext" x="504" y="522" width="292" height="46"/>
+  <use href="#ic-service" x="518" y="532" width="20" height="20"/>
+  <text class="lbl" x="546" y="550" font-size="12.5">Service: magento-web :80</text>
 
-  <rect class="grp" x="300" y="512" width="540" height="130"/>
-  <text class="sub" x="315" y="528">Deployment: magento-web</text>
+  <rect class="grp" x="330" y="590" width="640" height="172"/>
+  <text class="sub" x="346" y="608" font-size="12" font-weight="600" fill="#333333">Deployment: magento-web</text>
 
-  <rect class="box job" x="320" y="540" width="150" height="42"/>
-  <use href="#ic-job" x="328" y="550" width="18" height="18"/>
-  <text x="400" y="565" text-anchor="middle" font-size="10.5">init: wait-for-setup</text>
+  <rect class="box job" x="110" y="590" width="200" height="146"/>
+  <use href="#ic-job" x="126" y="602" width="20" height="20"/>
+  <text class="lbl" x="152" y="617" font-size="12">Job: magento-setup-N</text>
+  <text class="sub" x="126" y="640">setup:install / setup:upgrade</text>
+  <text class="sub" x="126" y="658">module:enable --all</text>
+  <text class="sub" x="126" y="676">static-content:deploy</text>
+  <text class="sub" x="126" y="694">indexer:reindex</text>
 
-  <rect class="box app" x="490" y="540" width="160" height="42"/>
-  <use href="#ic-pod" x="498" y="549" width="19" height="19"/>
-  <text x="580" y="558" text-anchor="middle" font-size="11">magento-web</text>
-  <text x="580" y="574" text-anchor="middle" font-size="9.5">Apache + mod_php :8080</text>
+  <rect class="box job" x="352" y="626" width="180" height="56"/>
+  <use href="#ic-job" x="366" y="643" width="20" height="20"/>
+  <text class="lbl" x="392" y="659" font-size="11.5">init: wait-for-setup</text>
 
-  <rect class="box app" x="670" y="540" width="150" height="42"/>
-  <use href="#ic-cron" x="678" y="550" width="18" height="18"/>
-  <text x="752" y="558" text-anchor="middle" font-size="11">magento-cron</text>
-  <text x="752" y="574" text-anchor="middle" font-size="9.5">cron:run sidecar</text>
+  <rect class="box app" x="554" y="626" width="190" height="56"/>
+  <use href="#ic-pod" x="568" y="637" width="20" height="20"/>
+  <text class="lbl" x="596" y="652" font-size="12">magento-web</text>
+  <text class="sub" x="596" y="669">Apache + mod_php :8080</text>
 
-  <rect class="box job" x="100" y="512" width="170" height="90"/>
-  <use href="#ic-job" x="108" y="518" width="18" height="18"/>
-  <text x="190" y="533" text-anchor="middle" font-size="11" class="lbl">Job: magento-setup-N</text>
-  <text x="185" y="549" text-anchor="middle" font-size="10">setup:install/upgrade,</text>
-  <text x="185" y="562" text-anchor="middle" font-size="10">module:enable --all,</text>
-  <text x="185" y="575" text-anchor="middle" font-size="10">static-content:deploy,</text>
-  <text x="185" y="588" text-anchor="middle" font-size="10">reindex</text>
+  <rect class="box app" x="766" y="626" width="180" height="56"/>
+  <use href="#ic-cron" x="780" y="637" width="20" height="20"/>
+  <text class="lbl" x="808" y="652" font-size="12">magento-cron</text>
+  <text class="sub" x="808" y="669">cron:run sidecar</text>
 
-  <rect class="box cfg" x="100" y="660" width="170" height="40"/>
-  <use href="#ic-configmap" x="108" y="669" width="20" height="20"/>
-  <text x="195" y="684" text-anchor="middle" font-size="11">ConfigMap</text>
+  <rect class="box cfg" x="110" y="782" width="200" height="46"/>
+  <use href="#ic-configmap" x="124" y="792" width="20" height="20"/>
+  <text class="lbl" x="152" y="810" font-size="12">ConfigMap</text>
 
-  <rect class="box cfg" x="100" y="712" width="170" height="40"/>
-  <use href="#ic-secret" x="108" y="721" width="20" height="20"/>
-  <text x="195" y="736" text-anchor="middle" font-size="10.5">Secret: magento-secrets</text>
+  <rect class="box cfg" x="110" y="840" width="200" height="46"/>
+  <use href="#ic-secret" x="124" y="850" width="20" height="20"/>
+  <text class="lbl" x="152" y="868" font-size="11.5">Secret: magento-secrets</text>
 
   <!-- Stateful backends -->
-  <rect class="box ext" x="300" y="672" width="200" height="36"/>
-  <use href="#ic-service" x="306" y="678" width="18" height="18"/>
-  <text x="410" y="693" text-anchor="middle" font-size="10">Service: magento-mariadb :3306</text>
-  <rect class="box app" x="300" y="720" width="200" height="36"/>
-  <use href="#ic-statefulset" x="306" y="726" width="18" height="18"/>
-  <text x="410" y="741" text-anchor="middle" font-size="10.5">StatefulSet: mariadb</text>
-  <rect class="box stg" x="300" y="768" width="200" height="36"/>
-  <use href="#ic-pvc" x="306" y="774" width="18" height="18"/>
-  <text x="410" y="789" text-anchor="middle" font-size="9.5">PVC: data-mariadb-0</text>
+  <rect class="box ext" x="352" y="782" width="230" height="46"/>
+  <use href="#ic-service" x="366" y="792" width="20" height="20"/>
+  <text class="lbl" x="394" y="810" font-size="11">Service: mariadb :3306</text>
+  <rect class="box app" x="352" y="844" width="230" height="46"/>
+  <use href="#ic-statefulset" x="366" y="854" width="20" height="20"/>
+  <text class="lbl" x="394" y="872" font-size="11.5">StatefulSet: mariadb</text>
+  <rect class="box stg" x="352" y="906" width="230" height="46"/>
+  <use href="#ic-pvc" x="366" y="916" width="20" height="20"/>
+  <text class="lbl" x="394" y="934" font-size="11">PVC: data-mariadb-0</text>
 
-  <rect class="box ext" x="520" y="672" width="200" height="36"/>
-  <use href="#ic-service" x="526" y="678" width="18" height="18"/>
-  <text x="630" y="693" text-anchor="middle" font-size="9.5">Service: magento-opensearch :9200</text>
-  <rect class="box app" x="520" y="720" width="200" height="36"/>
-  <use href="#ic-statefulset" x="526" y="726" width="18" height="18"/>
-  <text x="630" y="741" text-anchor="middle" font-size="10.5">StatefulSet: opensearch</text>
-  <rect class="box stg" x="520" y="768" width="200" height="36"/>
-  <use href="#ic-pvc" x="526" y="774" width="18" height="18"/>
-  <text x="630" y="789" text-anchor="middle" font-size="9.5">PVC: data-opensearch-0</text>
+  <rect class="box ext" x="612" y="782" width="240" height="46"/>
+  <use href="#ic-service" x="626" y="792" width="20" height="20"/>
+  <text class="lbl" x="654" y="810" font-size="11">Service: opensearch :9200</text>
+  <rect class="box app" x="612" y="844" width="240" height="46"/>
+  <use href="#ic-statefulset" x="626" y="854" width="20" height="20"/>
+  <text class="lbl" x="654" y="872" font-size="11.5">StatefulSet: opensearch</text>
+  <rect class="box stg" x="612" y="906" width="240" height="46"/>
+  <use href="#ic-pvc" x="626" y="916" width="20" height="20"/>
+  <text class="lbl" x="654" y="934" font-size="11">PVC: data-opensearch-0</text>
 
-  <rect class="box ext" x="740" y="672" width="200" height="36"/>
-  <use href="#ic-service" x="746" y="678" width="18" height="18"/>
-  <text x="850" y="693" text-anchor="middle" font-size="10">Service: magento-valkey :6379</text>
-  <rect class="box app" x="740" y="720" width="200" height="36"/>
-  <use href="#ic-pod" x="746" y="726" width="18" height="18"/>
-  <text x="850" y="737" text-anchor="middle" font-size="10">Deployment: valkey</text>
-  <text x="850" y="749" text-anchor="middle" font-size="8.5">cache/page-cache/session dbs</text>
+  <rect class="box ext" x="892" y="782" width="240" height="46"/>
+  <use href="#ic-service" x="906" y="792" width="20" height="20"/>
+  <text class="lbl" x="934" y="810" font-size="11">Service: valkey :6379</text>
+  <rect class="box app" x="892" y="844" width="240" height="52"/>
+  <use href="#ic-pod" x="906" y="856" width="20" height="20"/>
+  <text class="lbl" x="934" y="871" font-size="11.5">Deployment: valkey</text>
+  <text class="sub" x="934" y="887" font-size="9.5">cache / page-cache / session dbs</text>
 
-  <rect class="box job" x="740" y="768" width="200" height="36"/>
-  <use href="#ic-netpol" x="746" y="774" width="18" height="18"/>
-  <text x="850" y="789" text-anchor="middle" font-size="8.5">NetworkPolicy: default-deny + allow-list</text>
+  <rect class="box job" x="892" y="912" width="240" height="46"/>
+  <use href="#ic-netpol" x="906" y="922" width="20" height="20"/>
+  <text class="sub" x="934" y="940" font-size="9.5" fill="#1a1a1a">NetworkPolicy: default-deny + allow-list</text>
 
   <!-- Shared storage -->
-  <rect class="box ext" x="300" y="828" width="200" height="36"/>
-  <use href="#ic-service" x="306" y="834" width="18" height="18"/>
-  <text x="410" y="849" text-anchor="middle" font-size="10">Service: magento-nfs-server</text>
-  <rect class="box stg" x="300" y="876" width="200" height="46"/>
-  <use href="#ic-pod" x="306" y="884" width="18" height="18"/>
-  <text x="410" y="895" text-anchor="middle" font-size="9.5">Deployment: nfs-server</text>
-  <text x="410" y="908" text-anchor="middle" font-size="8.5">privileged, Minikube-only</text>
+  <rect class="box ext" x="352" y="984" width="230" height="46"/>
+  <use href="#ic-service" x="366" y="994" width="20" height="20"/>
+  <text class="lbl" x="394" y="1012" font-size="10.5">Service: nfs-server</text>
 
-  <rect class="box stg" x="520" y="876" width="420" height="46"/>
-  <use href="#ic-pvc" x="528" y="884" width="18" height="18"/>
-  <text x="740" y="895" text-anchor="middle" font-size="9.5">RWX PVC: pub/media, pub/static, var/, app/etc/{env,config}.php</text>
-  <text x="740" y="909" text-anchor="middle" font-size="8.5">generated/code is NOT here — per-pod, deterministic, regenerated locally</text>
+  <rect class="box stg" x="352" y="1046" width="230" height="58"/>
+  <use href="#ic-pod" x="366" y="1060" width="20" height="20"/>
+  <text class="lbl" x="394" y="1075" font-size="11">Deployment: nfs-server</text>
+  <text class="sub" x="394" y="1091" font-size="9.5">privileged, Minikube-only</text>
+
+  <rect class="box stg" x="612" y="1046" width="520" height="58"/>
+  <use href="#ic-pvc" x="628" y="1060" width="20" height="20"/>
+  <text class="lbl" x="656" y="1073" font-size="10.5">RWX PVC: pub/media, pub/static, var/, app/etc/{env,config}.php</text>
+  <text class="sub" x="656" y="1090" font-size="9">generated/code is NOT here: per-pod, rebuildable, regenerated locally</text>
 
   <!-- Edges (elbow / orthogonal routing) -->
-  <path class="edge" d="M570,84 L570,110"/>
-  <path class="edge" d="M570,156 L570,182"/>
-  <path class="edge" d="M570,222 L570,296"/>
-  <text x="640" y="262" font-size="9" fill="#666">X-Forwarded-Proto: https</text>
-  <path class="edge" d="M570,330 L570,392"/>
-  <path class="edge" d="M570,432 L570,452"/>
-  <path class="edge" d="M570,492 L570,540"/>
+  <path class="edge" d="M650,102 L650,124"/>
+  <path class="edge" d="M650,180 L650,202"/>
+  <path class="edge" d="M650,248 L650,348"/>
+  <text x="720" y="304" font-size="9.5" fill="#666">X-Forwarded-Proto: https</text>
+  <path class="edge" d="M650,388 L650,452"/>
+  <path class="edge" d="M650,498 L650,522"/>
+  <path class="edge" d="M650,568 L650,626"/>
 
-  <path class="edge" d="M270,520 L480,520 L480,561 L488,561" stroke-dasharray="4,3"/>
+  <path class="edge" d="M310,610 L440,610 L440,626" stroke-dasharray="4,3"/>
 
-  <path class="edge" d="M570,582 L570,650 L400,650 L400,670"/>
-  <path class="edge" d="M570,582 L570,655 L620,655 L620,670"/>
-  <path class="edge" d="M570,582 L570,660 L840,660 L840,670"/>
-  <path class="edge" d="M745,582 L745,665 L420,665 L420,670"/>
+  <path class="edge" d="M649,682 L649,750 L467,750 L467,782"/>
+  <path class="edge" d="M649,682 L649,756 L732,756 L732,782"/>
+  <path class="edge" d="M649,682 L649,762 L1012,762 L1012,782"/>
+  <path class="edge" d="M856,682 L856,768 L487,768 L487,782"/>
 
-  <path class="edge" d="M400,708 L400,720"/>
-  <path class="edge" d="M400,756 L400,768"/>
-  <path class="edge" d="M620,708 L620,720"/>
-  <path class="edge" d="M620,756 L620,768"/>
-  <path class="edge" d="M840,708 L840,720"/>
-  <path class="edge" d="M400,864 L400,876"/>
-  <path class="edge" d="M500,894 L518,894"/>
+  <path class="edge" d="M467,828 L467,844"/>
+  <path class="edge" d="M467,890 L467,906"/>
+  <path class="edge" d="M732,828 L732,844"/>
+  <path class="edge" d="M732,890 L732,906"/>
+  <path class="edge" d="M1012,828 L1012,844"/>
+  <path class="edge" d="M467,1030 L467,1046"/>
+  <path class="edge" d="M582,1060 L610,1060"/>
 
-  <path class="edge" d="M600,582 L600,650 L1000,650 L1000,894 L942,894" stroke-dasharray="4,3"/>
-  <text x="958" y="770" font-size="9" fill="#666">RWX mount</text>
+  <path class="edge" d="M744,682 L744,742 L1170,742 L1170,1075 L1134,1075" stroke-dasharray="4,3"/>
+  <text x="1178" y="900" font-size="9.5" fill="#666">RWX mount</text>
 
-  <path class="edge" d="M270,680 L270,605 L480,605 L480,550 L488,550" stroke-dasharray="4,3"/>
-  <path class="edge" d="M270,732 L270,615 L475,615 L475,572 L488,572" stroke-dasharray="4,3"/>
+  <path class="edge" d="M310,805 L440,805 L440,660 L440,654 L448,654" stroke-dasharray="4,3"/>
+  <path class="edge" d="M310,863 L420,863 L420,675 L420,668 L446,668" stroke-dasharray="4,3"/>
 </svg>
