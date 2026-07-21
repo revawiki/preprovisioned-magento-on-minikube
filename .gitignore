@@ -1,4 +1,4 @@
-.env
+.env.kube
 .env.build
 .env.ngrok
 *.kubeconfig

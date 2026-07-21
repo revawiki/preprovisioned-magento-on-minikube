@@ -1,0 +1,188 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture" id="magento-minikube-arch">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- External actors -->
+        <mxCell id="browser" value="Browser (client)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ngrok" value="ngrok&#10;public TLS termination&#10;https://&lt;domain&gt;.ngrok-free.dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="580" y="110" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tunnel" value="minikube tunnel&#10;binds host :80/:443" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="600" y="210" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Cluster boundary -->
+        <mxCell id="cluster" value="Minikube cluster" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=none;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="300" width="1160" height="1220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ns-ingress" value="namespace: ingress-nginx" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ingress-ctrl" value="ingress-nginx-controller&#10;(use-forwarded-headers: true)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="580" y="360" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ns-magento" value="namespace: magento" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="150" y="450" width="1100" height="1040" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ingress-res" value="Ingress: magento&#10;host-based routing, TLS-aware" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="580" y="480" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc-web" value="Service: magento-web&#10;ClusterIP :80 -&gt; :8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="580" y="560" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="deploy-web" value="Deployment: magento-web (replicaCount)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="380" y="650" width="640" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pod-web" value="pod: magento-web" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="400" y="680" width="600" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="init-wait" value="init: wait-for-setup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="710" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctr-web" value="magento-web&#10;Apache + mod_php :8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="610" y="710" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctr-cron" value="magento-cron&#10;cron:run sidecar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="810" y="710" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="setup-job" value="Job: magento-setup-N&#10;(one-shot, per release revision)&#10;setup:install / setup:upgrade,&#10;module:enable --all,&#10;static-content:deploy, reindex" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="180" y="680" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cm" value="ConfigMap: magento-config&#10;non-secret app config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="850" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="secret" value="Secret: magento-secrets&#10;admin/db/valkey passwords" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="930" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Stateful backends -->
+        <mxCell id="svc-mariadb" value="Service: magento-mariadb&#10;ClusterIP :3306" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="380" y="880" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sts-mariadb" value="StatefulSet: magento-mariadb&#10;non-root db user (not root)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="950" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pvc-mariadb" value="PVC: data-magento-mariadb-0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1030" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc-opensearch" value="Service: magento-opensearch&#10;ClusterIP :9200" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="630" y="880" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sts-opensearch" value="StatefulSet: magento-opensearch&#10;single node" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="950" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pvc-opensearch" value="PVC: data-magento-opensearch-0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1030" width="220" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc-valkey" value="Service: magento-valkey&#10;ClusterIP :6379" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="880" y="880" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-valkey" value="Deployment: magento-valkey&#10;cache db0, page-cache db1, session db2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="880" y="950" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Shared storage -->
+        <mxCell id="svc-nfs" value="Service: magento-nfs-server&#10;ClusterIP :2049" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1120" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-nfs" value="Deployment: magento-nfs-server&#10;privileged (SYS_ADMIN)&#10;Minikube-only, not for production" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1190" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pvc-shared" value="RWX PVC via nfs-subdir-external-provisioner&#10;pub/media, pub/static, var/, app/etc/{env,config}.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1190" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="netpol" value="NetworkPolicy: default-deny ingress&#10;+ explicit allow rules per component" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="880" y="1030" width="220" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="browser" target="ngrok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ngrok" target="tunnel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="plain HTTP + X-Forwarded-Proto: https" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="tunnel" target="ingress-ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ingress-ctrl" target="ingress-res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ingress-res" target="svc-web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="svc-web" target="ctr-web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="setup-job" target="svc-mariadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ctr-web" target="svc-mariadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ctr-web" target="svc-opensearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ctr-web" target="svc-valkey">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="ctr-cron" target="svc-mariadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="svc-mariadb" target="sts-mariadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="sts-mariadb" target="pvc-mariadb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="svc-opensearch" target="sts-opensearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="sts-opensearch" target="pvc-opensearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="svc-valkey" target="deploy-valkey">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="RWX mount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="pod-web" target="pvc-shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="svc-nfs" target="deploy-nfs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="deploy-nfs" target="pvc-shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="cm" target="pod-web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="secret" target="pod-web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
