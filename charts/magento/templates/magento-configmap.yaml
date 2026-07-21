@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: magento-config
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    {{- include "magento.labels" . | nindent 4 }}
+data:
+  MAGENTO_ADMIN_PATH: {{ .Values.magento.admin.path | quote }}
+  MAGENTO_ADMIN_FIRSTNAME: {{ .Values.magento.admin.firstname | quote }}
+  MAGENTO_ADMIN_LASTNAME: {{ .Values.magento.admin.lastname | quote }}
+  MAGENTO_ADMIN_EMAIL: {{ .Values.magento.admin.email | quote }}
+  MAGENTO_MODE: {{ .Values.magento.mode | quote }}
+  MAGENTO_HOST: {{ .Values.magento.hostname | quote }}
+  MAGENTO_USE_HTTPS: {{ .Values.magento.useHttps | ternary "1" "0" | quote }}
+  MAGENTO_LANGUAGE: {{ .Values.magento.locale.language | quote }}
+  MAGENTO_CURRENCY: {{ .Values.magento.locale.currency | quote }}
+  MAGENTO_TIMEZONE: {{ .Values.magento.locale.timezone | quote }}
+  DB_NAME: {{ .Values.db.name | quote }}
+  DB_USER: {{ .Values.db.user | quote }}
+  DB_HOST: "magento-mariadb"
+  DB_PORT: "3306"
+  SEARCH_ENGINE: "opensearch"
+  SEARCH_HOST: "magento-opensearch"
+  SEARCH_PORT: "9200"
+  SEARCH_INDEX_PREFIX: "magento2"
+  SEARCH_TIMEOUT: "15"
+  VALKEY_HOST: "magento-valkey"
+  VALKEY_PORT: "6379"

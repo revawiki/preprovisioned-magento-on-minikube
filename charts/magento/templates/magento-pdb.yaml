@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: magento-web
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    {{- include "magento.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.magento.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: magento
+      app.kubernetes.io/component: web

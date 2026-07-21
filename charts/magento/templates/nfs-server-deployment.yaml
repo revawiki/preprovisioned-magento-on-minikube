@@ -1,0 +1,49 @@
+{{- if .Values.sharedStorage.provisionNfs }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: magento-nfs-server
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app.kubernetes.io/name: magento-nfs-server
+    {{- include "magento.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: magento-nfs-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: magento-nfs-server
+    spec:
+      containers:
+        - name: nfs-server
+          image: {{ .Values.sharedStorage.nfsServer.image }}
+          securityContext:
+            privileged: true
+          ports:
+            - containerPort: 2049
+              name: nfs
+            - containerPort: 111
+              name: rpcbind
+          env:
+            - name: SHARED_DIRECTORY
+              value: {{ .Values.sharedStorage.nfsServer.exportPath }}
+          volumeMounts:
+            - name: backing-store
+              mountPath: {{ .Values.sharedStorage.nfsServer.exportPath }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: backing-store
+          persistentVolumeClaim:
+            claimName: magento-nfs-backing-store
+{{- end }}

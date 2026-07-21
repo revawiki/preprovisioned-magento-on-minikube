@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: magento-shared-data
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    {{- include "magento.labels" . | nindent 4 }}
+  annotations:
+    magento.io/purpose: "shared app state: pub/media, var, generated, pub/static"
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: {{ .Values.sharedStorage.storageClassName }}
+  resources:
+    requests:
+      storage: {{ .Values.sharedStorage.size }}

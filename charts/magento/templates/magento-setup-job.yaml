@@ -1,0 +1,85 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: magento-setup-{{ .Release.Revision }}
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app.kubernetes.io/component: setup
+    {{- include "magento.labels" . | nindent 4 }}
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: setup
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        runAsNonRoot: true
+      initContainers:
+        - name: wait-for-dependencies
+          image: "{{ .Values.magento.image.repository }}:{{ .Values.magento.image.tag }}"
+          imagePullPolicy: {{ .Values.magento.image.pullPolicy }}
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -e
+              wait_tcp() {
+                echo "waiting for $1:$2 ..."
+                until timeout 2 bash -c "</dev/tcp/$1/$2" 2>/dev/null; do sleep 3; done
+                echo "$1:$2 is accepting connections"
+              }
+              wait_tcp "$DB_HOST" "$DB_PORT"
+              wait_tcp "$SEARCH_HOST" "$SEARCH_PORT"
+              wait_tcp "$VALKEY_HOST" "$VALKEY_PORT"
+          envFrom:
+            - configMapRef:
+                name: magento-config
+      containers:
+        - name: magento-setup
+          image: "{{ .Values.magento.image.repository }}:{{ .Values.magento.image.tag }}"
+          imagePullPolicy: {{ .Values.magento.image.pullPolicy }}
+          command: ["/entrypoint.sh", "install"]
+          envFrom:
+            - configMapRef:
+                name: magento-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: DB_PASSWORD
+            - name: VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: VALKEY_PASSWORD
+            - name: MAGENTO_ADMIN_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: MAGENTO_ADMIN_USERNAME
+            - name: MAGENTO_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: MAGENTO_ADMIN_PASSWORD
+          volumeMounts:
+            - name: shared-data
+              mountPath: /bitnami/magento-data
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: magento-shared-data

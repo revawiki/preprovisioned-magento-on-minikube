@@ -1,0 +1,5 @@
+.env
+.env.build
+.env.ngrok
+*.kubeconfig
+charts/**/charts/*.tgz

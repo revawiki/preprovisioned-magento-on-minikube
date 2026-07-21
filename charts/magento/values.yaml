@@ -1,0 +1,119 @@
+namespace:
+  name: magento
+  partOf: magento-wiki
+
+magento:
+  hostname: wriggle-detection-tucking.ngrok-free.dev
+  useHttps: true
+  mode: developer
+  admin:
+    path: ops_pentagon
+    firstname: Wiki
+    lastname: Test
+    email: admin@example.com
+  locale:
+    language: en_US
+    currency: IDR
+    timezone: Asia/Jakarta
+  image:
+    repository: ragsfire/magento-minikube
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      cpu: "1"
+      memory: 1536Mi
+  probes:
+    readiness:
+      path: /health_check.php
+      initialDelaySeconds: 40
+      periodSeconds: 10
+      failureThreshold: 6
+    liveness:
+      path: /health_check.php
+      initialDelaySeconds: 90
+      periodSeconds: 20
+      failureThreshold: 5
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 70
+  podDisruptionBudget:
+    minAvailable: 1
+  cron:
+    enabled: true
+
+valkey:
+  image: valkey/valkey:9-alpine
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+sharedStorage:
+  provisionNfs: true
+  storageClassName: nfs-client
+  size: 4Gi
+  nfsServer:
+    image: itsthenetwork/nfs-server-alpine:latest
+    exportPath: /exports
+    backingStorageClass: standard
+    backingSize: 4Gi
+    clusterIP: "10.111.255.250"
+
+ingress:
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "64m"
+    nginx.ingress.kubernetes.io/proxy-buffer-size: "128k"
+    nginx.ingress.kubernetes.io/proxy-buffers-number: "4"
+
+networkPolicy:
+  enabled: true
+
+db:
+  name: magento
+  user: magento
+
+mariadb:
+  image: mariadb:12.3
+  persistence:
+    size: 4Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+opensearch:
+  image: opensearchproject/opensearch:3
+  javaOpts: "-Xms512m -Xmx512m"
+  persistence:
+    size: 4Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: 250m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 1280Mi
+
+nfs-subdir-external-provisioner:
+  storageClass:
+    name: nfs-client
+    defaultClass: false
+  nfs:
+    server: "10.111.255.250"
+    path: /

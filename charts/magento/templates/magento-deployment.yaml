@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: magento-web
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app.kubernetes.io/name: magento
+    app.kubernetes.io/component: web
+    {{- include "magento.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.magento.autoscaling.enabled }}
+  replicas: {{ .Values.magento.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: magento
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: magento
+        app.kubernetes.io/component: web
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/magento-configmap.yaml") . | sha256sum }}
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        runAsNonRoot: true
+      initContainers:
+        - name: wait-for-setup
+          image: "{{ .Values.magento.image.repository }}:{{ .Values.magento.image.tag }}"
+          imagePullPolicy: {{ .Values.magento.image.pullPolicy }}
+          command: ["/entrypoint.sh", "wait-for-install"]
+          volumeMounts:
+            - name: shared-data
+              mountPath: /bitnami/magento-data
+      containers:
+        - name: magento-web
+          image: "{{ .Values.magento.image.repository }}:{{ .Values.magento.image.tag }}"
+          imagePullPolicy: {{ .Values.magento.image.pullPolicy }}
+          command: ["/entrypoint.sh", "serve"]
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: magento-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: DB_PASSWORD
+            - name: VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: VALKEY_PASSWORD
+          volumeMounts:
+            - name: shared-data
+              mountPath: /bitnami/magento-data
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.magento.probes.readiness.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.magento.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.magento.probes.readiness.periodSeconds }}
+            failureThreshold: {{ .Values.magento.probes.readiness.failureThreshold }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.magento.probes.liveness.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.magento.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.magento.probes.liveness.periodSeconds }}
+            failureThreshold: {{ .Values.magento.probes.liveness.failureThreshold }}
+          resources:
+            {{- toYaml .Values.magento.resources | nindent 12 }}
+        {{- if .Values.magento.cron.enabled }}
+        - name: magento-cron
+          image: "{{ .Values.magento.image.repository }}:{{ .Values.magento.image.tag }}"
+          imagePullPolicy: {{ .Values.magento.image.pullPolicy }}
+          command: ["/entrypoint.sh", "cron"]
+          envFrom:
+            - configMapRef:
+                name: magento-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: DB_PASSWORD
+            - name: VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: magento-secrets
+                  key: VALKEY_PASSWORD
+          volumeMounts:
+            - name: shared-data
+              mountPath: /bitnami/magento-data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+        {{- end }}
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: magento-shared-data

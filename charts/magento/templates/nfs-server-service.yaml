@@ -1,0 +1,18 @@
+{{- if .Values.sharedStorage.provisionNfs }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: magento-nfs-server
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app.kubernetes.io/name: magento-nfs-server
+spec:
+  clusterIP: {{ .Values.sharedStorage.nfsServer.clusterIP }}
+  selector:
+    app.kubernetes.io/name: magento-nfs-server
+  ports:
+    - name: nfs
+      port: 2049
+    - name: rpcbind
+      port: 111
+{{- end }}

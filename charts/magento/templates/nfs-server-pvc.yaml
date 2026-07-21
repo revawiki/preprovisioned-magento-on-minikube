@@ -1,0 +1,16 @@
+{{- if .Values.sharedStorage.provisionNfs }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: magento-nfs-backing-store
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    {{- include "magento.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ .Values.sharedStorage.nfsServer.backingStorageClass }}
+  resources:
+    requests:
+      storage: {{ .Values.sharedStorage.nfsServer.backingSize }}
+{{- end }}
